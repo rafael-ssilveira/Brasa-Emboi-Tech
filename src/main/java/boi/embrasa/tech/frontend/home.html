@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brasa Emboi Tech</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="estrutura-principal">
+
+        <aside class="menu-lateral">
+
+            <div class="logo">
+                <h2>Brasa Emboi</h2>
+                <span>TECH</span>
+            </div>
+
+            <nav class="navegacao">
+                <a href="#" class="ativo" data-tela="inicio">Início</a>
+                <a href="#produtos" data-tela="produtos">Produtos</a>
+                <a href="#estoque" data-tela="estoque">Estoque</a>
+                <a href="#vendas" data-tela="vendas">Vendas</a>
+            </nav>
+
+        </aside>
+
+<main class="conteudo-principal">
+
+    <section id="inicio" class="tela ativa">
+
+        <header class="cabecalho">
+            <h1>Painel inicial</h1>
+            <p>Bem-vindo ao Brasa Emboi Tech!</p>
+        </header>
+
+        <section class="painel-resumo">
+
+            <div class="cartao">
+    <h3>Produtos cadastrados</h3>
+    <p class="valor" id="total-produtos">--</p>
+    <span>Total de produtos</span>
+</div>
+
+<div class="cartao">
+    <h3>Vendas realizadas</h3>
+    <p class="valor" id="total-vendas">--</p>
+    <span>Vendas registradas</span>
+</div>
+
+<div class="cartao">
+    <h3>Movimentações</h3>
+    <p class="valor" id="total-movimentacoes">--</p>
+    <span>Registros de estoque</span>
+</div>
+
+        </section>
+
+        <section class="mensagem-boas-vindas">
+            <h2>Gerencie seu estabelecimento</h2>
+            <p>
+                Utilize o menu lateral para cadastrar produtos,
+                controlar o estoque e registrar suas vendas.
+            </p>
+        </section>
+
+    </section>
+
+
+<section id="produtos" class="tela">
+
+    <header class="cabecalho">
+        <h1>Produtos</h1>
+        <p>Gerencie os produtos do estabelecimento.</p>
+    </header>
+    <button type="button" id="exportar-produtos" class="botao-cadastrar">
+    Exportar produtos em JSON
+</button>
+    <div class="area-cadastro">
+
+        <h2>Cadastrar novo produto</h2>
+
+        <form id="form-cadastro-produto">
+
+            <div class="grupo-campos">
+
+                <div class="campo">
+                    <label for="nomeProduto">Nome do produto</label>
+                    <input
+                        type="text"
+                        id="nomeProduto"
+                        placeholder="Ex: Costela"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <input
+                        type="text"
+                        id="descricao"
+                        placeholder="Ex: Costela bovina"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="precoProduto">Preço (R$)</label>
+                    <input
+                        type="number"
+                        id="precoProduto"
+                        placeholder="Ex: 59.90"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="qtdEstoque">Quantidade em estoque</label>
+                    <input
+                        type="number"
+                        id="qtdEstoque"
+                        placeholder="Ex: 10"
+                        min="0"
+                        step="0.001"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="unidadeMedida">Unidade de medida</label>
+                    <select id="unidadeMedida" required>
+                        <option value="">Selecione</option>
+                        <option value="UNIDADE">Unidade</option>
+                        <option value="KG">Quilograma (KG)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="botao-cadastrar">
+                Cadastrar produto
+            </button>
+
+        </form>
+
+    </div>
+
+
+<div class="area-cadastro" id="area-edicao" hidden>
+
+    <h2>Editar produto</h2>
+
+    <form id="form-edicao-produto">
+
+        <input type="hidden" id="id-edicao">
+
+        <div class="grupo-campos">
+
+            <div class="campo">
+                <label for="nome-edicao">Nome do produto</label>
+                <input type="text" id="nome-edicao" required>
+            </div>
+
+            <div class="campo">
+                <label for="descricao-edicao">Descrição</label>
+                <input type="text" id="descricao-edicao">
+            </div>
+
+            <div class="campo">
+                <label for="preco-edicao">Preço (R$)</label>
+                <input type="number" id="preco-edicao"
+                       min="0.01" step="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="estoque-edicao">Quantidade em estoque</label>
+                <input type="number" id="estoque-edicao"
+                       min="0" step="0.001" required>
+            </div>
+
+            <div class="campo">
+                <label for="unidade-edicao">Unidade de medida</label>
+                <select id="unidade-edicao" required>
+                    <option value="UNIDADE">Unidade</option>
+                    <option value="KG">Quilograma (KG)</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="botao-cadastrar">
+            Salvar alterações
+        </button>
+
+        <button type="button" id="cancelar-edicao"
+                class="botao-cancelar">
+            Cancelar
+        </button>
+
+    </form>
+
+</div>
+
+
+    <div class="area-produtos">
+
+        <h2>Produtos cadastrados</h2>
+
+        <div id="lista-produtos">
+            Carregando produtos...
+        </div>
+
+    </div>
+
+</section>
+
+
+
+   <section id="estoque" class="tela">
+
+    <header class="cabecalho-tela">
+        <h1>Estoque</h1>
+        <p>Consulte os produtos e gerencie as movimentações.</p>
+    </header>
+
+    <div class="area-cadastro">
+
+        <h2>Registrar movimentação</h2>
+
+        <form id="form-movimentacao">
+
+            <div class="grupo-campos">
+
+                <div class="campo">
+                    <label for="produto-movimentacao">Produto</label>
+                    <select id="produto-movimentacao" required>
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo-movimentacao">Tipo</label>
+                    <select id="tipo-movimentacao" required>
+                        <option value="">Selecione</option>
+                        <option value="ENTRADA">Entrada</option>
+                        <option value="SAIDA">Saída</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="quantidade-movimentacao">Quantidade</label>
+                    <input
+                        type="number"
+                        id="quantidade-movimentacao"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="botao-cadastrar">
+                Registrar movimentação
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="area-produtos">
+
+        <h2>Estoque atual</h2>
+<div class="area-produtos">
+
+    <h2>Histórico de movimentações</h2>
+
+    <div id="lista-movimentacoes"></div>
+
+</div>
+        <div id="lista-estoque"></div>
+
+    </div>
+
+</section>
+
+    <section id="vendas" class="tela">
+<button type="button" id="exportar-vendas" class="botao-cadastrar">
+    Exportar vendas em JSON
+</button>
+    <header class="cabecalho-tela">
+        <h1>Vendas</h1>
+        <p>Registre novas vendas.</p>
+    </header>
+
+    <div class="area-cadastro">
+
+        <h2>Adicionar produtos à venda</h2>
+
+        <div class="grupo-campos">
+
+            <div class="campo">
+                <label for="produto-venda">Produto</label>
+
+                <select id="produto-venda" required>
+                    <option value="">Selecione um produto</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="quantidade-venda">Quantidade</label>
+
+                <input
+                    type="number"
+                    id="quantidade-venda"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="button" id="adicionar-item" class="botao-cadastrar">
+            Adicionar produto
+        </button>
+
+    </div>
+
+    <div class="area-produtos">
+
+        <h2>Itens da venda</h2>
+
+        <div id="itens-venda">
+            <p>Nenhum produto adicionado.</p>
+        </div>
+
+        <h3>
+            Total: R$ <span id="total-venda">0,00</span>
+        </h3>
+
+    </div>
+
+    <div class="area-cadastro">
+
+        <h2>Finalizar venda</h2>
+        <div class="area-produtos">
+
+    <h2>Histórico de vendas</h2>
+
+    <div id="lista-vendas"></div>
+
+</div>
+        <form id="form-venda">
+
+            <div class="campo">
+
+                <label for="forma-pagamento">Forma de pagamento</label>
+
+                <select id="forma-pagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="PIX">PIX</option>
+                    <option value="CREDITO">Cartão de crédito</option>
+                    <option value="DEBITO">Cartão de débito</option>
+                    <option value="DINHEIRO">Dinheiro</option>
+                </select>
+
+            </div>
+
+            <button type="submit" class="botao-cadastrar">
+                Registrar venda
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+    </div>
+
+    <script type="module" src="javascript/aplicacao.js"></script>
+
+</body>
+</html>

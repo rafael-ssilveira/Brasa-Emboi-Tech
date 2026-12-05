@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f5f7;
+    color: #292929;
+}
+
+.estrutura-principal {
+    display: flex;
+    min-height: 100vh;
+}
+
+.menu-lateral {
+    width: 240px;
+    background-color: #292929;
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    margin-bottom: 45px;
+}
+
+.logo h2 {
+    font-size: 21px;
+}
+
+.logo span {
+    color: #f07836;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.navegacao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navegacao a {
+    text-decoration: none;
+    color: #d1d1d1;
+    padding: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.navegacao a:hover,
+.navegacao a.ativo {
+    background-color: #e65c32;
+    color: white;
+}
+
+.conteudo-principal {
+    flex: 1;
+    padding: 35px;
+}
+
+.cabecalho {
+    margin-bottom: 35px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    color: #777;
+}
+
+.painel-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cartao {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cartao h3 {
+    font-size: 15px;
+    color: #666;
+}
+
+.cartao .valor {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+    color: #e65c32;
+}
+
+.cartao span {
+    font-size: 13px;
+    color: #888;
+}
+
+.mensagem-boas-vindas {
+    background-color: white;
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.mensagem-boas-vindas h2 {
+    margin-bottom: 12px;
+}
+
+.mensagem-boas-vindas p {
+    color: #777;
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+
+    .painel-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-lateral {
+        width: 180px;
+    }
+
+    .conteudo-principal {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .estrutura-principal {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .navegacao {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+}
+
+.tela {
+    display: none;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+.area-cadastro {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.area-cadastro h2 {
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #e65c32;
+}
+
+.botao-cadastrar {
+    margin-top: 25px;
+    padding: 13px 22px;
+    background-color: #e65c32;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-cadastrar:hover {
+    background-color: #c94b28;
+}
+
+@media (max-width: 650px) {
+    .grupo-campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+.botao-editar {
+    margin-top: 15px;
+    padding: 9px 18px;
+    background-color: #e69b32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-editar:hover {
+    background-color: #c78322;
+}
+
+.botao-cancelar {
+    margin-top: 25px;
+    margin-left: 8px;
+    padding: 13px 22px;
+    background-color: #777;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.botao-cancelar:hover {
+    background-color: #555;
+}
+[hidden] {
+    display: none !important;
+}
+.botao-excluir {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #b02a37;
+}
