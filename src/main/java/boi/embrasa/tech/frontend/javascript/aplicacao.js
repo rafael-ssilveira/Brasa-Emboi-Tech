@@ -10,8 +10,21 @@ opcoesMenu.forEach(opcao => {
         evento.preventDefault();
 
         const telaDestino = opcao.dataset.tela;
+        
+        telas.forEach(tela => {
+            tela.classList.remove("ativa");
+        });
+
+        opcoesMenu.forEach(item => {
+            item.classList.remove("ativo");
+        });
+
+        document.getElementById(telaDestino).classList.add("ativa");
+
+        opcao.classList.add("ativo");
+
         if (telaDestino === "inicio") {
-    carregarPainelInicial();
+        carregarPainelInicial();
 }
         if (telaDestino === "produtos") {
         carregarProdutos();
@@ -25,18 +38,6 @@ if (telaDestino === "vendas") {
     carregarProdutosVenda();
     carregarVendas();
 }
-        telas.forEach(tela => {
-            tela.classList.remove("ativa");
-        });
-
-        opcoesMenu.forEach(item => {
-            item.classList.remove("ativo");
-        });
-
-        document.getElementById(telaDestino).classList.add("ativa");
-
-        opcao.classList.add("ativo");
-
     });
 
 });
